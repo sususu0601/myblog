@@ -1,0 +1,13 @@
+package com.sususu0601.myblog.dto;
+
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
+public class CategoryUpdateRequest {
+    @Size(max = 100, message = "分类名称不能超过100个字符")
+    private String name;
+
+    @Size(max = 500, message = "描述不能超过500个字符")
+    private String description;
+}
