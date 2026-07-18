@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <el-container style="min-height: 100vh">
     <el-header class="header">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
@@ -19,15 +19,15 @@
             <el-icon><HomeFilled /></el-icon>
             <span>首页</span>
           </el-menu-item>
-          <el-menu-item index="/adminarticles">
+          <el-menu-item index="/admin/articles">
             <el-icon><Document /></el-icon>
             <span>文章列表</span>
           </el-menu-item>
-          <el-menu-item index="/adminadmin/articles">
+          <el-menu-item index="/admin/articles/manage">
             <el-icon><Edit /></el-icon>
             <span>文章管理</span>
           </el-menu-item>
-          <el-menu-item index="/admincategories">
+          <el-menu-item index="/admin/categories">
             <el-icon><Collection /></el-icon>
             <span>分类管理</span>
           </el-menu-item>
@@ -70,3 +70,4 @@ import { HomeFilled, Document, Collection, Edit, User } from "@element-plus/icon
 .menu { border-right: none; }
 .main-content { background: #f0f2f5; min-height: calc(100vh - 60px); }
 </style>
+
