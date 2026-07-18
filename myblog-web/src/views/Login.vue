@@ -1,13 +1,13 @@
-<template>
+﻿<template>
   <div class="login-wrap">
     <el-card class="login-card" shadow="always">
       <h2 style="text-align:center;margin-bottom:24px">MyBlog 登录</h2>
       <el-form :model="form" label-width="0">
         <el-form-item>
-          <el-input v-model="form.username" placeholder="用户名" size="large" prefix-icon="User" />
+          <el-input v-model="form.username" placeholder="用户名" size="large" :prefix-icon="User" />
         </el-form-item>
         <el-form-item>
-          <el-input v-model="form.password" type="password" placeholder="密码" size="large" prefix-icon="Lock" show-password />
+          <el-input v-model="form.password" type="password" placeholder="密码" size="large" :prefix-icon="Lock" show-password />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleLogin" :loading="loading" style="width:100%" size="large">登 录</el-button>
