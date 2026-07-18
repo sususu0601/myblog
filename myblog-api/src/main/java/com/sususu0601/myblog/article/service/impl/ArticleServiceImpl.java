@@ -7,6 +7,7 @@ import com.sususu0601.myblog.dto.ArticleCreateRequest;
 import com.sususu0601.myblog.dto.ArticleUpdateRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -57,5 +58,10 @@ public class ArticleServiceImpl implements ArticleService {
     @Override
     public void deleteById(Long id) {
         articleMapper.deleteById(id);
+    }
+
+    @Override
+    public List<Article> getByCategoryId(Long categoryId) {
+        return articleMapper.selectList(new LambdaQueryWrapper<Article>().eq(Article::getCategoryId, categoryId));
     }
 }

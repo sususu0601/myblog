@@ -11,4 +11,5 @@ public interface ArticleService {
     Article create(ArticleCreateRequest request);
     Article update(Long id, ArticleUpdateRequest request);
     void deleteById(Long id);
+    java.util.List<Article> getByCategoryId(Long categoryId);
 }

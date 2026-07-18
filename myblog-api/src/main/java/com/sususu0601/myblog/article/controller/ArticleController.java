@@ -44,6 +44,11 @@ public class ArticleController {
         return ResponseEntity.ok(article);
     }
 
+    @GetMapping("/categories/{id}/articles")
+    public List<Article> getByCategory(@PathVariable Long id) {
+        return articleService.getByCategoryId(id);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (articleService.getById(id) == null) return ResponseEntity.notFound().build();

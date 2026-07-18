@@ -4,6 +4,12 @@ import Home from "@/views/Home.vue"
 import ArticleList from "@/views/ArticleList.vue"
 import CategoryList from "@/views/CategoryList.vue"
 import { isAuthenticated } from "@/utils/auth"
+import BlogLayout from "@/layouts/BlogLayout.vue"
+import BlogHome from "@/views/blog/Home.vue"
+import BlogArticleDetail from "@/views/blog/ArticleDetail.vue"
+import BlogCategory from "@/views/blog/Category.vue"
+import BlogAbout from "@/views/blog/About.vue"
+
 
 const routes = [
   {

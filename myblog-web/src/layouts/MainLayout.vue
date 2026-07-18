@@ -15,19 +15,19 @@
     <el-container>
       <el-aside width="200px" class="sidebar">
         <el-menu :router="true" default-active="/" class="menu">
-          <el-menu-item index="/">
+          <el-menu-item index="/admin">
             <el-icon><HomeFilled /></el-icon>
             <span>首页</span>
           </el-menu-item>
-          <el-menu-item index="/articles">
+          <el-menu-item index="/adminarticles">
             <el-icon><Document /></el-icon>
             <span>文章列表</span>
           </el-menu-item>
-          <el-menu-item index="/admin/articles">
+          <el-menu-item index="/adminadmin/articles">
             <el-icon><Edit /></el-icon>
             <span>文章管理</span>
           </el-menu-item>
-          <el-menu-item index="/categories">
+          <el-menu-item index="/admincategories">
             <el-icon><Collection /></el-icon>
             <span>分类管理</span>
           </el-menu-item>
