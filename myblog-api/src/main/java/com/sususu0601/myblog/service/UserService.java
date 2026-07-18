@@ -11,4 +11,5 @@ public interface UserService {
     User create(UserCreateRequest request);
     User update(Long id, UserUpdateRequest request);
     void deleteById(Long id);
+    User getByUsername(String username);
 }

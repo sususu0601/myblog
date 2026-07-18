@@ -4,6 +4,8 @@ import com.sususu0601.myblog.dto.UserCreateRequest;
 import com.sususu0601.myblog.dto.UserUpdateRequest;
 import com.sususu0601.myblog.entity.User;
 import com.sususu0601.myblog.mapper.UserMapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import com.sususu0601.myblog.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,6 +17,9 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public List<User> listAll() {
@@ -30,7 +35,7 @@ public class UserServiceImpl implements UserService {
     public User create(UserCreateRequest request) {
         User user = new User();
         user.setUsername(request.getUsername());
-        user.setPassword(request.getPassword());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setNickname(request.getNickname());
         user.setEmail(request.getEmail());
         user.setStatus(1);
@@ -66,5 +71,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public void deleteById(Long id) {
         userMapper.deleteById(id);
+    }
+
+    @Override
+    public User getByUsername(String username) {
+        return userMapper.selectOne(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
     }
 }

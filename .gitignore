@@ -27,3 +27,6 @@ target/
 
 # Logs
 *.log
+
+# Node
+myblog-web/node_modules/
